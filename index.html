@@ -34,7 +34,7 @@ footer{text-align:center;padding:50px 5vw;opacity:.85}
 <section id="gallery" class="r"><h2>Take a Look Inside.</h2><p>Real screens from the game. Tap to enlarge.</p><div class="strip" id="strip"></div><div class="row"><button class="btn" data-s="-1">← Previous</button><button class="btn" data-s="1">Next →</button></div><video controls preload="none" playsinline src="trailer.mp4" poster="img/s_home.webp"></video></section>
 <section id="features" class="r"><h2>Made for gentle moments</h2><div class="grid" id="feat"></div></section>
 <section id="download" class="r"><h2>Your Quiet Space Is One Click Away.</h2><div class="box"><div style="font-size:4rem">🌙</div><p>Calming activities, creative play and mini-games in one Android app.</p><div class="row"><a class="btn main" id="dl" href="calm_corner.apk" download>Download Now for Android</a><button class="btn" disabled>Windows · Coming Soon</button></div><p id="msg" role="status"></p><p><b id="count" style="font-size:2rem">—</b><br><span id="countNote">APK downloads: counter not connected yet</span></p>
-<dl><dt>Version</dt><dd>1.0.0</dd><dt>File size</dt><dd>16.3 MB (16,314,834 bytes)</dd><dt>Platform</dt><dd>Android</dd><dt>Requires</dt><dd>Android 7.0 or newer</dd><dt>Release date</dt><dd>To be announced</dd><dt>What’s new</dt><dd>First release: activities, mini-games, two-player games, difficulty levels and themes.</dd><dt>SHA-256</dt><dd><code>0a4e93b8812223ce5e8fba349a1aa4c835975a30904f19b909c3258d8746f250</code></dd></dl></div>
+<dl><dt>Version</dt><dd>1.0.0</dd><dt>File size</dt><dd>16.3 MB (16,314,834 bytes)</dd><dt>Platform</dt><dd>Android</dd><dt>Requires</dt><dd>Android 7.0 or newer</dd><dt>Release date</dt><dd>13 December 2026</dd><dt>What’s new</dt><dd>First release: activities, mini-games, two-player games, difficulty levels and themes.</dd><dt>SHA-256</dt><dd><code>0a4e93b8812223ce5e8fba349a1aa4c835975a30904f19b909c3258d8746f250</code></dd></dl></div>
 <h2>Installation guide</h2><div class="grid" id="steps"></div></section>
 <section id="community" class="r"><h2>Community</h2><div class="card"><small>SAMPLE, not a real review</small><p>“Your players’ feedback will appear here once you have some.”</p></div><form id="fb"><h3 style="margin-top:22px">Send feedback</h3><input name="n" placeholder="Your name" aria-label="Your name"><textarea name="m" required placeholder="Your message" aria-label="Your message" rows="4"></textarea><button class="btn">Send by email</button><p id="fbm" role="status"></p></form></section>
 <section id="faq" class="r"><h2>Questions</h2><div id="qa"></div></section>
@@ -44,9 +44,8 @@ footer{text-align:center;padding:50px 5vw;opacity:.85}
 <audio id="music" src="music.mp3" loop preload="none"></audio>
 <script src="data.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-/* SETUP: fill these in */
-const REPO='';   // GitHub "user/repo" whose release holds calm_corner.apk (enables the real download count)
-const EMAIL='';  // contact / feedback address
+const REPO='uajinteractive/calmcorner';
+const EMAIL='uajinteractive@gmail.com';
 
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),dg=$('#dg');
 const show=h=>{$('#dc').innerHTML=h;dg.showModal()};
@@ -57,7 +56,7 @@ $('#strip').innerHTML=['home','explore','progress','studio'].map(n=>`<button dat
 const cards=(el,a)=>$(el).innerHTML=a.map(x=>`<div class="card"><div style="font-size:2rem">${x[0]}</div><b>${x[1]}</b></div>`).join('');
 cards('#feat',[['🎮','27 interactive activities'],['🌌','Dreamy visual environments'],['🎵','Ambient sound'],['🎨','Customisable themes'],['✨','Smooth animations'],['🕊️','Peaceful, simple interface'],['📱','Made for phones']]);
 cards('#steps',[['1️⃣','Choose Android (Windows is coming soon).'],['2️⃣','Download the APK file.'],['3️⃣','Open it from your notifications or Downloads folder.'],['4️⃣','If Android asks, allow this browser to install apps, then tap Install. Turn the permission off afterwards.'],['5️⃣','Launch Calm Corner and enjoy!']]);
-$('#qa').innerHTML=[['What is Calm Corner?','A relaxing game with calming activities, creative tools and mini-games.'],['Is Calm Corner free?','Pricing is to be confirmed.'],['Which devices are supported?','Android 7.0 or newer. Windows is coming soon.'],['How do I download and install it?','Press Download Now, open the APK and follow the installation guide above.'],['Does it need an internet connection?','To be confirmed. The app requests internet access.'],['How do I report a technical issue?','Use the feedback form on this page.'],['Where can I find updates?','In the Download section of this site.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+$('#qa').innerHTML=[['What is Calm Corner?','A relaxing game with calming activities, creative tools and mini-games.'],['Is Calm Corner free?','Yes , Completely Free.'],['Which devices are supported?','Android 7.0 or newer. Windows is coming soon.'],['How do I download and install it?','Press Download Now, open the APK and follow the installation guide above.'],['Does it need an internet connection?','To be confirmed. The app requests internet access.'],['How do I report a technical issue?','Use the feedback form on this page.'],['Where can I find updates?','In the Download section of this site.']].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
  if(d.c)grid(d.c);
  if(d.a){const a=ACT.find(x=>x[0]===d.a);show(`<h3>${a[1]}</h3><p>${a[2]}</p><img src="img/${a[0]}.webp" alt="">`)}
